@@ -80,6 +80,8 @@ node render.mjs ~/demo-video
 
 ## 測試狀態
 
+用 `npx skills` 安裝和更新，已在 macOS 的空白環境測過 Claude Code 和 Codex。
+
 | 項目 | 狀態 |
 |---|---|
 | macOS（Node 26、ffmpeg 9、Chrome） | 從解壓縮到算出 MP4 完整跑過；橫式、直式、方形都算過成品 |
