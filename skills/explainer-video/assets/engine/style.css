@@ -1,0 +1,35 @@
+/* 預設外觀。專案資料夾裡放 style.css 就能覆寫這裡的任何一條。 */
+:root{--sans:"NEV Sans","Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;--ink:#15201B;--mute:#66726C;--acc:#0B7A55;--accM:#12B777;--bg:#F5F3EE;--band:#0E1A15}
+html,body{margin:0;width:var(--w);height:var(--h);overflow:hidden;background:var(--bg)}
+*{transition:none!important;animation:none!important}
+#stage{position:absolute;left:0;top:0;width:var(--w);height:var(--h);overflow:hidden;font-family:var(--sans);color:var(--ink)}
+#bg{position:absolute;inset:0;background:var(--bg)}
+#layers>div{position:absolute;inset:0;overflow:hidden}#layers>div>div{position:absolute;inset:0}#layers canvas{display:block}
+#shade{position:absolute;inset:0;opacity:0}
+#st{position:absolute;inset:0;width:var(--w);height:var(--h)}
+#hud{position:absolute;left:0;top:0;width:var(--w);height:150px;opacity:0}
+#chip{position:absolute;left:80px;top:34px;height:42px;display:flex;align-items:center;gap:12px;padding:0 20px 0 6px;border-radius:999px;background:var(--ink);color:#fff;font:700 23px/1 var(--sans);white-space:nowrap}
+#chip b{width:32px;height:32px;border-radius:50%;background:var(--accM);color:#06140E;display:grid;place-items:center;font:800 20px/1 var(--sans)}
+#kick{position:absolute;top:44px;font:700 23px/1 var(--sans);letter-spacing:.05em;color:var(--acc);white-space:nowrap}
+#ttl{position:absolute;left:80px;top:90px;width:calc(var(--w) - 160px);font:900 42px/1.2 var(--sans);white-space:nowrap}
+#note{position:absolute;left:68px;bottom:122px;box-sizing:border-box;width:max-content;max-width:calc(var(--w) - 136px);padding:4px 12px;border-radius:8px;background:color-mix(in srgb,var(--bg) 88%,transparent);font:500 26px/1.3 var(--sans);color:var(--mute);white-space:nowrap;opacity:0}
+#note:empty{display:none}
+#band{position:absolute;left:0;bottom:0;width:var(--w);height:112px;background:var(--band)}
+#prog{position:absolute;left:0;top:0;height:4px;width:0;background:var(--accM)}
+#sub{position:absolute;left:0;top:4px;width:var(--w);height:calc(100% - 4px);display:grid;place-items:center;text-align:center;font:700 40px/1.3 var(--sans);color:#fff;letter-spacing:.01em;white-space:nowrap}
+/* 字幕預設浮在滿版畫面上；band 是底部整條色帶 */
+.float #band{height:0;background:none}.float #prog{display:none}
+.float #sub{top:auto;bottom:40px;left:50%;transform:translateX(-50%);width:max-content;height:auto;padding:9px 26px;font-size:48px;font-weight:800;-webkit-text-stroke:9px color-mix(in srgb,var(--band) 88%,transparent);paint-order:stroke fill;stroke-linejoin:round;text-shadow:0 3px 14px color-mix(in srgb,var(--band) 60%,transparent)}
+.none #band{display:none}
+/* 直式和方形：上下左右留給手機介面，字幕可換行 */
+.tall #hud{top:40px}.tall #band{height:200px}.tall #note{bottom:214px}
+.tall #sub{box-sizing:border-box;padding:0 60px;font-size:46px;white-space:normal}
+.tall.float #band{height:0}.tall.float #sub{bottom:90px;max-width:calc(var(--w) - 80px);padding:12px 30px;font-size:58px}
+.float #note{bottom:136px;background:color-mix(in srgb,var(--band) 55%,transparent);color:#fff}.tall.float #note{bottom:276px}
+/* 來源小字放哪個角落：tl 左上、tr 右上、bl 左下、br 右下 */
+#stage #note.tl,#stage #note.tr{bottom:auto;top:40px}#stage #note.tr,#stage #note.br{left:auto;right:68px}#stage.tall #note.tl,#stage.tall #note.tr{top:64px}#stage.tall #note.tr,#stage.tall #note.br{right:48px}
+.tall #ttl{font-size:54px;top:94px}.tall #chip{height:46px;font-size:27px}.tall #kick{font-size:27px}.tall #note{font-size:32px}
+.tall #chip,.tall #ttl{left:60px}.tall #note{left:48px;max-width:calc(var(--w) - 96px)}.tall #ttl{width:calc(var(--w) - 120px)}
+#err{display:none;position:absolute;left:20px;top:160px;width:calc(var(--w) - 40px);box-sizing:border-box;margin:0;padding:16px;background:#C8402F;color:#fff;font:700 26px/1.4 var(--sans);white-space:pre-wrap;z-index:9}
+#dbg{position:absolute;right:0;top:0;padding:4px 10px;background:#000;color:#fff;font:700 26px/1.2 var(--sans);z-index:9}
+#dbg:empty{display:none}
