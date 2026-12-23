@@ -9,7 +9,7 @@
 1. 用 [Node](https://nodejs.org/) 安裝，照畫面選你用的助理：
 
 ```bash
-npx skills add yulin0629/skills --skill explainer-video -g
+npx skills add yulin0629/public-skills --skill explainer-video -g
 ```
 
 有新版時更新：

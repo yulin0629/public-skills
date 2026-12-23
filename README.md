@@ -1,4 +1,4 @@
-# skills
+# public-skills
 
 給 AI 程式助理（Claude Code、Codex 等）用的 skill，臺灣繁體中文。
 
@@ -11,7 +11,7 @@
 需要 [Node](https://nodejs.org/)。把 `explainer-video` 換成你要的 skill：
 
 ```bash
-npx skills add yulin0629/skills --skill explainer-video -g
+npx skills add yulin0629/public-skills --skill explainer-video -g
 ```
 
 ## 更新
