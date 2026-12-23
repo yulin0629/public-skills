@@ -1,0 +1,13 @@
+{
+  "name": "live-slides-engine",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/index.js --bundle --format=iife --minify --legal-comments=inline --outfile=dist/deck-engine.min.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  }
+}
