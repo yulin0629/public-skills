@@ -7,6 +7,18 @@
 | [explainer-video](skills/explainer-video) | 把任何主題做成有旁白、字幕、動畫、配樂的解說影片，輸出 MP4。只需要 Claude 或 ChatGPT 訂閱 |
 | [live-slides](skills/live-slides) | 把大綱做成會動的簡報，輸出一個 HTML 檔，用瀏覽器就能播 |
 
+## explainer-video 成品長這樣
+
+下面是沒有聲音的片段。點圖片就能播放整支，有旁白和配樂。旁白用的是免費線上語音。
+
+**切洋蔥為什麼會流淚**（36 秒）
+
+[![切洋蔥為什麼會流淚](demos/explainer-video/onion.webp)](https://yulin0629.github.io/public-skills/demos/explainer-video/onion.mp4)
+
+**微波爐為什麼會加熱不均**（42 秒）
+
+[![微波爐為什麼會加熱不均](demos/explainer-video/microwave.webp)](https://yulin0629.github.io/public-skills/demos/explainer-video/microwave.mp4)
+
 ## live-slides 成品長這樣
 
 每段約 20 秒，擷取自完整簡報。點圖片就能在瀏覽器播放整份，按 → 或空白鍵往下（建議用電腦）。題目和數字都是虛構的。
