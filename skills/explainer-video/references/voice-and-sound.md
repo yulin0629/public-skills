@@ -95,13 +95,17 @@ node music.mjs 專案 提示詞.txt --with elevenlabs --out music-b.mp3   # 用 
 ```
 Instrumental only, no vocals. A 48-second score for a warm hand-painted short film about ＿＿. D major, 92 BPM, intimate and hopeful. Real recorded felt piano, nylon guitar, small string section. Leave space in the midrange for a narrator. No EDM, no corporate ukulele, no claps.
 [0:00 - 0:06] Curiosity: solo piano plays a simple four-note motif.
-[0:17 - 0:25] Searching: unresolved harmony, tension slowly rising.
-[0:25 - 0:27] Almost silence, one held high note.
+[0:06 - 0:16] Wonder: guitar and airy strings join, a gentle pulse starts.
+[0:16 - 0:24] Searching: unresolved harmony, tension slowly rising.
+[0:24 - 0:27] Almost silence, one held high note.
 [0:27 - 0:35] Arrival: the motif resolves into a full string melody, the peak.
+[0:35 - 0:42] Warm afterglow: the melody relaxes to piano and guitar.
 [0:42 - 0:48] The motif returns on piano, one last chord, natural decay.
 ```
 
-寫明真實樂器、調性、速度、不要什麼、每段情緒的秒數。高潮對準最關鍵的那一刻，總長跟片長一樣。作兩首，量每一段的音量，確認高潮真的落在那一秒，聽得到就聽，再挑。關鍵那一刻要靠配樂推上去時，把旁白停頓留在 1.5 秒以內，不然腳本會把配樂收掉。
+兩家都有金鑰時先用 Lyria：同一份提示詞實測，它的高潮落在指定的秒數；ElevenLabs（3 首）音色也好，但安靜之後推不上高潮，適合情緒平穩的片。
+
+寫明真實樂器、調性、速度、不要什麼、每段情緒的秒數。每段一行，從 0:00 接續到片尾，ElevenLabs 每段至少 3 秒。高潮對準最關鍵的那一刻，總長跟片長一樣。作兩首，量每一段的音量，確認高潮真的落在那一秒，聽得到就聽，再挑。關鍵那一刻要靠配樂推上去時，把旁白停頓留在 1.5 秒以內，不然腳本會把配樂收掉。
 
 **沒有金鑰時**：
 

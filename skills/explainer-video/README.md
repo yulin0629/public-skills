@@ -100,7 +100,7 @@ node render.mjs ~/demo-video
 | Antigravity CLI | 用 Gemini 4 Neon 做過 1 支，完成。skill 放在專案資料夾的 `.agents/skills/` |
 | 製作時間 | Sonnet 5.6 多半 7 到 33 分鐘；Opus 5.6 三支、Astra 和 Neon 各 1 支，10 到 21 分鐘；選 Blender 3D 的那支約 50 分鐘。只改一幕約 4 分鐘（1 次） |
 | 聲音：Edge、macOS 系統語音、自己的錄音檔 | 都錄過或匯入過 |
-| 聲音：ElevenLabs 旁白、Lyria 配樂 | 2026 年 12 月用同一支 65 秒的示範片跑到成品。`music.mjs --with elevenlabs` 只測到連線，還沒有真的作出音樂 |
+| 聲音：ElevenLabs 旁白、Lyria 配樂 | 2026 年 12 月用同一支 65 秒的示範片跑到成品。兩家的配樂都作過：Lyria 1 首、ElevenLabs 3 首，Lyria 比較對得上指定的高潮時間 |
 | Edge 的臺灣男聲 `zh-TW-YunJheNeural` | 2026 年 12 月測試時幾乎都連不上，其他聲音正常。腳本會指出不通的聲音，換掉即可 |
 | Windows、Linux | 程式有處理，但沒有實際跑過。Linux 沒有系統語音可用 |
 | `doctor.mjs --get-font` | 沒有實際下載過 |
