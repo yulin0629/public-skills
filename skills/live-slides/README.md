@@ -20,7 +20,7 @@
 
 ![社區工具圖書館](https://github.com/yulin0629/public-skills/raw/main/demos/live-slides/tool-library.webp)
 
-想自己按著播，下載後用電腦的瀏覽器打開：[國中生的一週睡眠](https://github.com/yulin0629/public-skills/raw/main/demos/live-slides/sleep.html)、[急診等候，時間花在哪裡](https://github.com/yulin0629/public-skills/raw/main/demos/live-slides/er-waiting.html)、[社區工具圖書館](https://github.com/yulin0629/public-skills/raw/main/demos/live-slides/tool-library.html)。如果瀏覽器只顯示程式碼，就在連結上按右鍵另存成 `.html` 檔再打開。
+想自己按著播，在連結上按右鍵另存成 `.html` 檔，再用電腦的瀏覽器打開（直接點只會看到程式碼）：[國中生的一週睡眠](https://github.com/yulin0629/public-skills/raw/main/demos/live-slides/sleep.html)、[急診等候，時間花在哪裡](https://github.com/yulin0629/public-skills/raw/main/demos/live-slides/er-waiting.html)、[社區工具圖書館](https://github.com/yulin0629/public-skills/raw/main/demos/live-slides/tool-library.html)。
 
 ## 安裝
 
