@@ -2,7 +2,7 @@
 
 腳本負責錄旁白、算出每句話的秒數、上字幕、混音、逐格算圖、檢查成品。畫面長什麼樣子仍由你決定，只要給一個秒數就能畫出那一格。`SKILL.md` 說的好片標準、多音字和回報事項一樣要做到。
 
-需要 Node 22 以上、ffmpeg、Chrome。第一次先跑 `node <skill>/scripts/doctor.mjs`，缺什麼它會說。`<skill>` 是放 `SKILL.md` 的資料夾。在 Codex 裡，`voice.mjs`、`shots.mjs`、`render.mjs` 要在沙箱外執行。
+需要 Node 22 以上、ffmpeg、Chrome。第一次先跑 `node <skill>/scripts/doctor.mjs`，缺什麼它會說。`<skill>` 是放 `SKILL.md` 的資料夾。在 Codex 裡，`voice.mjs`、`music.mjs`、`shots.mjs`、`render.mjs` 要在沙箱外執行。
 
 ## 步驟
 
@@ -14,7 +14,7 @@
 
 ## 聲音
 
-`voice.provider` 有四種：`edge` 線上語音、`files` 自己錄音、`system` 電腦內建、`draft` 沒有聲音，只用來先看畫面，時間是估的。錄音、對話片、配樂和音量的細節在 `voice-and-sound.md`。
+`voice.provider` 有五種：`elevenlabs` 付費語音、`edge` 線上語音、`files` 自己錄音、`system` 電腦內建、`draft` 沒有聲音，只用來先看畫面，時間是估的。錄音、對話片、配樂和音量的細節在 `voice-and-sound.md`。
 
 ## 完成標準
 

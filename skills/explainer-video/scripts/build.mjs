@@ -78,7 +78,7 @@ export function ownVoice(P, accept) {
 
 function loadLine(P, l, own) {
   if (P.voice.provider === 'draft') return null;
-  if (!['edge', 'system', 'files'].includes(P.voice.provider)) die('voice.provider 只能是 draft、edge、system、files');
+  if (!['elevenlabs', 'edge', 'system', 'files'].includes(P.voice.provider)) die('voice.provider 只能是 draft、elevenlabs、edge、system、files');
   const mine = own.get(l.name), base = path.join(P.dir, 'voice', l.key), f = P.voice.provider === 'files' ? !mine?.stale && mine?.file : base + '.mp3';
   if (!f || !fs.existsSync(f)) return null;
   const pcm = readAudio(f);

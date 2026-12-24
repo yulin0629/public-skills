@@ -11,15 +11,29 @@
 
 | 聲音 | 適合 | 要告訴使用者的事 |
 |---|---|---|
-| edge-tts 線上語音 | 內部分享、個人作品、試聽 | 非官方介面，稿子會送到微軟；沒有查到官方的商用授權 |
+| ElevenLabs（付費） | 要有語氣和情緒的旁白，公開的片 | 稿子會送到 ElevenLabs；費用和商用授權看他的方案，免費方案的授權範圍要先查 |
+| edge-tts 線上語音 | 個人作品、試聽 | 非官方介面，稿子會送到微軟；沒有查到官方的商用授權 |
 | 使用者自己錄音 | 公開或商用、需要感情 | 權利最清楚 |
 | 電腦內建語音 | 不能上網、稿子不能外傳 | macOS 的授權限個人非商業用途 |
 
-免費的合成語音唸得清楚，但語氣平，問句和揭曉答案聽起來差不多。使用者想要有感情的旁白，就建議他自己錄，不要承諾調參數能解決。稿子不能外傳又要用在工作上，也是自己錄：先用電腦內建語音做試看版，錄好再換上。
+免費的合成語音唸得清楚，但語氣平，問句和揭曉答案聽起來差不多。使用者想要有感情的旁白，就用付費服務或他自己錄，不要承諾調參數能解決。稿子不能外傳又要用在工作上，也是自己錄：先用電腦內建語音做試看版，錄好再換上。
 
 ## 錄音
 
 以下的 `.mjs` 指令是內附腳本的用法。不用腳本時，聲音名稱和錄音的建議一樣適用。
+
+**elevenlabs（付費）**：金鑰放在環境變數 `ELEVENLABS_API_KEY`，不要寫進專案。
+
+```json
+"voice": { "provider": "elevenlabs", "voices": { "main": "聲音的 ID" }, "settings": { "model_id": "eleven_v4", "language_code": "zh", "stability": 0.4, "style": 0.25 } }
+```
+
+- `voice.mjs 專案 --list` 列出他帳號裡的聲音。先用 `--dry` 看字數，再照他的方案估價。
+- 腳本把還沒錄的段落接成一整篇一起錄，再照逐字時間切開，所以語氣前後連貫。改一段只重錄那一段；換到語氣接不起來時，刪掉 `voice/` 裡的檔案整篇重錄。同一篇每次錄的語氣都不同，換 `settings.seed` 多錄一次來挑。
+- 中文先挑臺灣口音的聲音試錄。英文聲音唸中文常有外國腔。
+- 語速用 `settings.speed`（1 是原速），單一段落用 `rate`，例如 `0.9`。
+
+**其他配音服務或連接器**：一段存一個檔，照下面 files 的檔名放進 `voice/`，就能接上。Gemini 的語音沒有逐字時間，也走這條。
 
 **edge**：`node voice.mjs 專案`。有 `uv` 會自動帶入套件，沒有就先 `pip install edge-tts`。臺灣中文有 `zh-TW-HsiaoChenNeural`、`zh-TW-HsiaoYuNeural`（女）、`zh-TW-YunJheNeural`（男）。YunJhe 常常連不上，需要男聲又錄不成時用 `zh-CN-YunxiNeural`，是中國大陸口音，要告訴使用者。語速用 `"settings": { "rate": "+8%" }`。它是非官方介面，偶爾會斷線。腳本會自動重試，錄好的段落都會留著，並指出哪個聲音不通。先換掉那個聲音，不用改稿；全部都不通才改成 `system` 或 `files`，`voices` 和 `settings` 一起換掉。
 
@@ -69,7 +83,29 @@ uvx --from openai-whisper whisper 專案/build/voice.wav --language zh --model s
 
 ## 配樂
 
-- `"music": "ambient"`：沒有節拍的長音，適合數秒、安靜或嚴肅的題目。`"builtin"`：輕快的節拍。`"檔案.mp3"`：自備音樂，太短會自動重複。不寫就沒有配樂。內建的都是程式合成，可以自由使用。
+**有 Gemini 或 ElevenLabs 金鑰時**，照這支片作曲。先跑 `build.mjs` 拿到每一幕的秒數，把提示詞寫成一個英文文字檔，再執行：
+
+```bash
+node music.mjs 專案 提示詞.txt --with lyria --out music-a.wav        # 用 GEMINI_API_KEY
+node music.mjs 專案 提示詞.txt --with elevenlabs --out music-b.mp3   # 用 ELEVENLABS_API_KEY，金鑰要開音樂權限
+```
+
+再把 `video.json` 的 `music` 改成選中的檔名。提示詞照這個架構寫，內容換成這支片的：
+
+```
+Instrumental only, no vocals. A 48-second score for a warm hand-painted short film about ＿＿. D major, 92 BPM, intimate and hopeful. Real recorded felt piano, nylon guitar, small string section. Leave space in the midrange for a narrator. No EDM, no corporate ukulele, no claps.
+[0:00 - 0:06] Curiosity: solo piano plays a simple four-note motif.
+[0:17 - 0:25] Searching: unresolved harmony, tension slowly rising.
+[0:25 - 0:27] Almost silence, one held high note.
+[0:27 - 0:35] Arrival: the motif resolves into a full string melody, the peak.
+[0:42 - 0:48] The motif returns on piano, one last chord, natural decay.
+```
+
+寫明真實樂器、調性、速度、不要什麼、每段情緒的秒數。高潮對準最關鍵的那一刻，總長跟片長一樣。作兩首，量每一段的音量，確認高潮真的落在那一秒，聽得到就聽，再挑。關鍵那一刻要靠配樂推上去時，把旁白停頓留在 1.5 秒以內，不然腳本會把配樂收掉。
+
+**沒有金鑰時**：
+
+- `"music": "ambient"`：沒有節拍的長音，聽起來單薄，成品只適合當很小聲的襯底。`"builtin"`：輕快的節拍，只拿來試看，不放進成品。`"檔案.mp3"`：自備音樂，太短會自動重複。不寫就沒有配樂。內建的都是程式合成，可以自由使用。
 - 環境聲（雨聲、街道）也可以當配樂用。自備音樂選沒有人聲的，並確認授權。`musicTrim` 微調音量，單位 dB，例如 `-3`。
 
 ## 音量

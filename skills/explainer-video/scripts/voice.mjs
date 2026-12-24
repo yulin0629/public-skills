@@ -5,6 +5,7 @@
 //       node voice.mjs 專案 --list            列出可用的中文聲音
 //       node voice.mjs 專案 --accept          自己錄音：稿子改過，但現有的錄音沒問題
 // video.json 的 voice.provider：
+//   elevenlabs  付費，語氣最好，要 ELEVENLABS_API_KEY
 //   edge        免費，要網路和 uv 或 pip install edge-tts
 //   system      免費，離線，用電腦內建語音（macOS、Windows）
 //   files       免費，自己錄音；跑這支會列出還缺哪幾段
@@ -12,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { ownVoice } from './build.mjs';
-import { BOXED, MAYBE_BOXED, OUTSIDE, SKILL, cli, die, ff, loadProject, seconds } from './lib.mjs';
+import { BOXED, MAYBE_BOXED, OUTSIDE, SKILL, SR, cli, die, ff, loadProject, readAudio, seconds } from './lib.mjs';
 const o = cli(['dry', 'list', 'accept']), P = loadProject(o._[0]), V = P.voice;
 const dir = path.join(P.dir, 'voice');
 fs.mkdirSync(dir, { recursive: true });
@@ -29,7 +30,74 @@ function edge(args, input) {
 }
 const powershell = (cmd, env = {}) => spawnSync('powershell', ['-NoProfile', '-Command', '[Console]::OutputEncoding=[Text.Encoding]::UTF8; Add-Type -AssemblyName System.Speech; $s=New-Object System.Speech.Synthesis.SpeechSynthesizer; ' + cmd], { encoding: 'utf8', env: { ...process.env, ...env } });
 
+// ElevenLabs：同一個聲音的段落接成一篇一起錄，語氣才連貫，再照逐字時間切開
+async function eleven(url, body) {
+  if (BOXED) die('沙箱裡沒有網路，不能用線上語音。' + OUTSIDE);
+  if (!process.env.ELEVENLABS_API_KEY) die('沒有 ELEVENLABS_API_KEY 環境變數。金鑰不要寫進專案');
+  const r = await fetch('https://api.elevenlabs.io' + url, { method: body ? 'POST' : 'GET', headers: { 'xi-api-key': process.env.ELEVENLABS_API_KEY, 'content-type': 'application/json' }, body: body && JSON.stringify(body) });
+  if (!r.ok) die('ElevenLabs 回報 HTTP ' + r.status + '：' + (await r.text()).slice(0, 400));
+  return { json: await r.json(), cost: r.headers.get('character-cost') };
+}
+
+// 兩段之間最長的靜音 [開始, 結束]（秒）。服務回報的時間在換段處會晚 0.1 到 0.4 秒，照它切會切到下一段的第一個字
+function pause(pcm, from, to) {
+  const H = SR / 100, loud = [];
+  for (let i = Math.max(0, Math.floor(from * 100)); i < to * 100; i++) {
+    let s = 0;
+    for (let j = 0; j < H; j++) s += (pcm[i * H + j] || 0) ** 2;
+    loud.push([i / 100, Math.sqrt(s / H)]);
+  }
+  const floor = Math.max(0.006, Math.min(...loud.map((x) => x[1])) * 1.5); // 有底噪時跟著提高
+  let best = [from, from], st = null;
+  for (const [t, v] of [...loud, [to, 1]]) {
+    if (v < floor) st ??= t;
+    else if (st !== null) {
+      if (t - st > best[1] - best[0]) best = [st, t];
+      st = null;
+    }
+  }
+  return best;
+}
+
 const providers = {
+  elevenlabs: {
+    voice: '',
+    list: async () => (await eleven('/v2/voices?page_size=100')).json.voices.map((v) => [v.voice_id, v.name, v.labels?.language, v.labels?.accent].filter(Boolean).join('  ')).join('\n'),
+    record: async (todo) => {
+      const { model_id = 'eleven_v4', language_code, seed, rate, ...voice_settings } = V.settings, groups = new Map();
+      for (const l of todo) {
+        if (!l.voice) die('voice.voices 要填 ElevenLabs 的聲音 ID，用 --list 查');
+        const speed = l.rate === undefined ? undefined : +l.rate, id = l.voice + '|' + speed;
+        if (speed !== undefined && !(speed > 0)) die('elevenlabs 的 rate 是倍數，例如 0.9；"' + l.rate + '" 是別種聲音的寫法');
+        const g = groups.get(id)?.at(-1);
+        if (g && g.n + l.say.length < 4000) g.lines.push(l), (g.n += l.say.length + 2);
+        else groups.set(id, [...(groups.get(id) || []), { voice: l.voice, speed, n: l.say.length, lines: [l] }]);
+      }
+      for (const g of [...groups.values()].flat()) {
+        const text = g.lines.map((l) => l.say).join('\n\n');
+        const { json, cost } = await eleven('/v1/text-to-speech/' + g.voice + '/with-timestamps?output_format=mp3_44100_128', { text, model_id, language_code, seed, voice_settings: { ...voice_settings, ...(g.speed && { speed: g.speed }) } });
+        const A = json.alignment, S = A?.character_start_times_seconds, E = A?.character_end_times_seconds, n = [...text].length;
+        const tmp = path.join(dir, 'take.tmp.mp3');
+        fs.writeFileSync(tmp, Buffer.from(json.audio_base64, 'base64'));
+        if (S?.length !== n) die('ElevenLabs 回傳的逐字時間和稿子對不上。整篇錄音留在 ' + tmp);
+        const pcm = readAudio(tmp), total = seconds(tmp);
+        let i = 0, from = 0, onset = 0;
+        for (const l of g.lines) {
+          const m = [...l.say].length, last = i + m >= n, gap = last ? [total, total] : pause(pcm, S[i + m - 1] - 0.1, S[i + m + 2] + 0.1), to = (gap[0] + gap[1]) / 2, base = from, at = (x) => Math.max(0, x - base);
+          const start = S.slice(i, i + m).map(at);
+          if (i) start[0] = Math.min(start[0], at(onset)); // 第一個字用真的出聲的時間
+          ff(['-y', '-loglevel', 'error', '-ss', String(from), '-t', String(to - from), '-i', tmp, '-b:a', '128k', path.join(dir, l.key + '.mp3')]);
+          fs.writeFileSync(path.join(dir, l.key + '.json'), JSON.stringify({ text: l.say, start, end: E.slice(i, i + m).map(at) }));
+          console.log('錄好 ' + l.name);
+          i += m + 2;
+          from = to;
+          onset = gap[1];
+        }
+        fs.rmSync(tmp);
+        console.log('用掉 ' + (cost ?? '（沒有回報）') + ' 點');
+      }
+    },
+  },
   edge: {
     voice: 'zh-TW-HsiaoChenNeural',
     list: () => edge(['-c', 'import asyncio,edge_tts\nfor v in asyncio.run(edge_tts.list_voices()):\n  if v["Locale"].startswith("zh"): print(v["ShortName"], v["Gender"])']).stdout,
@@ -86,7 +154,7 @@ if (o.redo && !all.some((l) => l.name === o.redo)) die('沒有這一段：' + o.
 const seen = new Set();
 const todo = all.filter((l) => (!o.scene || l.scene === o.scene) && (!o.redo || l.name === o.redo))
   .filter((l) => (o.redo || !fs.existsSync(path.join(dir, l.key + '.mp3'))) && !seen.has(l.key) && seen.add(l.key));
-console.log('要錄 ' + todo.length + ' 段，共 ' + todo.reduce((n, l) => n + l.say.length, 0) + ' 字（全部 ' + all.length + ' 段），用 ' + V.provider + (V.provider === 'edge' && todo.length && !o.dry ? '。旁白文字會送到微軟' : ''));
+console.log('要錄 ' + todo.length + ' 段，共 ' + todo.reduce((n, l) => n + l.say.length, 0) + ' 字（全部 ' + all.length + ' 段），用 ' + V.provider + (todo.length && !o.dry && { edge: '。旁白文字會送到微軟', elevenlabs: '。旁白文字會送到 ElevenLabs，會用掉額度' }[V.provider] || ''));
 for (const l of todo) {
   console.log('  ' + l.name + '　' + l.speaker + '　' + l.say);
 }

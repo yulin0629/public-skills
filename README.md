@@ -4,7 +4,7 @@
 
 | Skill | 做什麼 |
 |---|---|
-| [explainer-video](skills/explainer-video) | 把任何主題做成有旁白、字幕、動畫、配樂的解說影片，輸出 MP4。只需要 Claude 或 ChatGPT 訂閱 |
+| [explainer-video](skills/explainer-video) | 把任何主題做成有旁白、字幕、動畫、配樂的解說影片，輸出 MP4。只有 Claude 或 ChatGPT 訂閱就能做，有 ElevenLabs 或 Gemini 金鑰時，旁白和配樂會更好 |
 | [live-slides](skills/live-slides) | 把大綱做成會動的簡報，輸出一個 HTML 檔，用瀏覽器就能播 |
 
 ## explainer-video 成品長這樣

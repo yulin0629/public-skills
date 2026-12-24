@@ -20,7 +20,7 @@
 |---|---|
 | `ratio` | `16:9`、`9:16`、`1:1` |
 | `moment` | 最關鍵的一刻，一個物件，或用陣列寫好幾個。`at` 是那一刻的旁白（發生在旁白停下之後，就寫停下前的最後一句；也可以寫從場景開頭算的秒數）。旁白停下 1.5 秒以上，配樂才會幾乎收掉 |
-| `music` | `ambient` 沒有節拍的長音，`builtin` 輕快的節拍（會干擾數秒），或自備的檔名。不寫就沒有配樂 |
+| `music` | `ambient` 沒有節拍的長音，`builtin` 輕快的節拍（會干擾數秒），或專案裡的檔名（自備的，或 `music.mjs` 作的）。不寫就沒有配樂 |
 | `voice` | `provider`、`voices`、`settings`。換 `provider` 時後兩個一起換，寫法不通用；不寫就用預設的聲音 |
 | `captions` | `float` 字幕浮在滿版畫面上（預設）、`band` 底部整條色帶、`none` 不顯示 |
 | `font` | 專案裡的字型檔，例如 `"fonts/圓體.ttf"`，字幕和 `K.text` 都會用。要用授權允許的字型 |
@@ -46,6 +46,7 @@
 |---|---|
 | `new.mjs 資料夾` | 空白專案。加 `--demo` 是完整的示範片，想看一支片怎麼組起來時用，不要沿用它的畫風 |
 | `voice.mjs 專案` | 只錄沒錄過或改過稿的段落。`--redo S01-2` 重錄一段，`--list` 列出聲音 |
+| `music.mjs 專案 提示詞.txt --with lyria` | 用付費服務作配樂，見 `voice-and-sound.md` |
 | `build.mjs 專案` | 產生 `build/script.md`（逐字稿）、`build/cues/`（每句秒數）、`build/scene.html#play`（在瀏覽器播放畫面和旁白） |
 | `shots.mjs 專案` | `--scene S02` 只看一幕；`--at 3.2,5` 看指定的秒數（從場景開頭算），存成 `S02-at.jpg`。最後要再跑一次不加參數的 |
 | `render.mjs 專案` | `--scene S02` 只算一幕，`--workers 2` 少開幾個 Chrome |

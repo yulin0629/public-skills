@@ -126,7 +126,7 @@ export function mix(P, TL, cues, moments = []) {
     const hush = moments.map((m) => {
       const i = TL.speech.findLastIndex(([s]) => s <= m.T + 0.1);
       return [i < 0 ? m.T : TL.speech[i][1] - 0.2, Math.min(TL.speech[i + 1]?.[0] ?? m.end, m.end)];
-    }).filter(([a, b]) => b - a >= 1.5);
+    }).filter(([a, b]) => b - a >= 1.7); // 視窗從旁白結束前 0.2 秒算起，所以是停 1.5 秒以上
     let cur = -9, k = 0;
     for (let i = 0; i < N; i++) {
       const t = i / SR;
