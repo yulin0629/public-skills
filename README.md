@@ -9,21 +9,19 @@
 
 ## live-slides 成品長這樣
 
-每段約 20 秒，擷取自完整簡報。題目和數字都是虛構的。
+每段約 20 秒，擷取自完整簡報。點圖片就能在瀏覽器播放整份，按 → 或空白鍵往下（建議用電腦）。題目和數字都是虛構的。
 
 **國中生的一週睡眠**
 
-![國中生的一週睡眠](demos/live-slides/sleep.webp)
+[![國中生的一週睡眠](demos/live-slides/sleep.webp)](https://yulin0629.github.io/public-skills/demos/live-slides/sleep.html)
 
 **急診等候，時間花在哪裡**
 
-![急診等候，時間花在哪裡](demos/live-slides/er-waiting.webp)
+[![急診等候，時間花在哪裡](demos/live-slides/er-waiting.webp)](https://yulin0629.github.io/public-skills/demos/live-slides/er-waiting.html)
 
 **社區工具圖書館**
 
-![社區工具圖書館](demos/live-slides/tool-library.webp)
-
-想自己按著播，在連結上按右鍵另存成 `.html` 檔，再用電腦的瀏覽器打開（直接點只會看到程式碼）：[國中生的一週睡眠](https://github.com/yulin0629/public-skills/raw/main/demos/live-slides/sleep.html)、[急診等候，時間花在哪裡](https://github.com/yulin0629/public-skills/raw/main/demos/live-slides/er-waiting.html)、[社區工具圖書館](https://github.com/yulin0629/public-skills/raw/main/demos/live-slides/tool-library.html)。
+[![社區工具圖書館](demos/live-slides/tool-library.webp)](https://yulin0629.github.io/public-skills/demos/live-slides/tool-library.html)
 
 ## 安裝
 
